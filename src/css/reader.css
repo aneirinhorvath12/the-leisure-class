@@ -3,13 +3,14 @@
 
    Cream pages, burgundy architecture:
      1  bar          one solid burgundy field: sticky header, and the .book strip joined to it
-     2  hero         the opening spread, split on the axis: burgundy title panel | photograph
-                     at full bleed; then the standfirst and pull-quote centred on the axis
+     2  hero         the opening spread, split on the axis: burgundy title panel, composed and
+                     framed like a cloth-bound cover | photograph at full bleed; then the
+                     standfirst with its drop capital, and the author's epigraph on the axis
      3  content      golden split: ingredients (minor) / method (major), titles at real scale
      4  ingredients  equipment, group heads, tick rows, pickers, notes
      5  method       timetable, stage tools, phase bands, steps
      6  footer       the closing façade
-     7  dialog       the cooking view: a full-screen burgundy slide
+     7  dialog       the cooking view: a full-screen cream reading surface, one step at a time
      8  breakpoints  ≤1100, ≤900, ≤640, ≤400
      9  print
 */
@@ -21,6 +22,10 @@
   --row:44px;                 /* minimum touch row */
   --veil:color-mix(in srgb,var(--on-field) 14%,transparent);   /* hover on a field */
   /* a ticked box: a square with the tick cut out of it (alpha mask, so no colour inside) */
+  /* the ornament: one small lozenge centred on a short hairline (a mask, coloured by its background) */
+  --orn:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 0l5 5-5 5-5-5z'/%3E%3C/svg%3E") center/9px 9px no-repeat,
+    linear-gradient(#000,#000) left center/calc(50% - 13px) 1px no-repeat,
+    linear-gradient(#000,#000) right center/calc(50% - 13px) 1px no-repeat;
   --tick:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill-rule='evenodd' d='M0 0h20v20H0zM8.4 14.7 4.1 10.4l1.4-1.4 2.9 2.9 6.2-6.4 1.4 1.4z'/%3E%3C/svg%3E");
 }
 html:has(#reader){scroll-padding-top:84px}
@@ -29,7 +34,7 @@ html:has(#reader){scroll-padding-top:84px}
 /* anything standing on a burgundy field focuses in cream */
 #reader>header :focus-visible,#reader .book :focus-visible,
 #reader .hero :is(.credit,.preparations a,.actions>*):focus-visible,
-#reader>footer :focus-visible,#guide :focus-visible{outline-color:var(--on-field)}
+#reader>footer :focus-visible{outline-color:var(--on-field)}
 
 /* ── 1 · Bar ─────────────────────────────────────────────────────────── */
 
@@ -39,6 +44,7 @@ html:has(#reader){scroll-padding-top:84px}
   padding:0 var(--pad);
   justify-content:space-between;gap:var(--s3);
   background:var(--field);color:var(--on-field);
+  box-shadow:inset 0 -1px var(--gilt-bright);       /* one gilt hairline under the bar */
 }
 #reader .brand{
   gap:var(--s2);
@@ -98,48 +104,60 @@ html:has(#reader){scroll-padding-top:84px}
 
 /* ── 2 · Hero: the opening spread ────────────────────────────────────── */
 
-/* The text wrapper dissolves (display:contents) so its children can be laid on the spread:
-   title, credit, meta, picker and actions on the burgundy panel left of the axis, the photograph
-   right of it at full bleed, and the standfirst and pull-quote beneath, centred on the axis. */
+/* The text wrapper dissolves (display:contents) so its children can be laid on the spread.
+   Left of the axis, the burgundy panel is composed as a book cover inside a gilt double frame:
+   the category at the head, the title centred in the space that remains, the particulars and
+   the buttons at the foot. Right of the axis, the photograph at full bleed. Beneath, on the
+   axis, the standfirst and the author's epigraph. */
 #reader .hero{
   --edge:max(5.5cqi,calc(50cqi - 665px));
-  --inset:var(--s5);                           /* panel padding on the axis side */
+  --frame:18px;                                /* the cover frame's distance from the panel edge */
+  --pin:var(--s5);                             /* the panel's own margin, inside the frame */
   container-type:inline-size;
   display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
-  grid-template-rows:auto auto auto 1fr auto auto auto auto auto;
+  grid-template-rows:auto 1fr auto auto 1fr auto auto auto auto auto;
 }
-#reader .hero:before{content:"";grid-column:1;grid-row:1/8;background:var(--field)}
+#reader .hero:before{content:"";grid-column:1;grid-row:1/9;background:var(--field)}
+#reader .hero:after{                           /* the frame: a gilt line, and a second 5px inside it */
+  content:"";grid-column:1;grid-row:1/9;margin:var(--frame);pointer-events:none;
+  border:1px solid var(--gilt-bright);outline:1px solid var(--gilt-bright);outline-offset:-7px;
+}
 #reader .hero>div:first-child{display:contents}
-#reader .hero>div:first-child>*{grid-column:1;min-width:0;margin-left:var(--edge);margin-right:var(--inset)}
+#reader :where(.hero>div:first-child)>*{grid-column:1;min-width:0;margin-inline:var(--pin);justify-self:center;text-align:center}
 
 #reader .tag{
-  grid-row:1;display:block;margin-top:var(--s5);margin-bottom:0;
+  grid-row:1;display:block;margin-top:calc(var(--frame) + var(--s4));margin-bottom:0;
   font:500 12px/1.5 var(--ui);letter-spacing:.11em;text-transform:uppercase;color:var(--on-field-soft);
 }
+#reader .tag:after{content:"";display:block;width:34px;height:1px;margin:var(--s2) auto 0;background:var(--gilt-bright)}
 #reader h1{
-  grid-row:2;
-  font-size:74px;font-size:clamp(44px,calc((50cqi - var(--edge) - var(--inset))/5.9),136px);
+  grid-row:3;
+  font-size:74px;font-size:clamp(44px,calc((50cqi - 2*var(--pin))/5.9),136px);
   font-weight:400;line-height:.96;letter-spacing:-.02em;color:var(--on-field);
-  margin-top:var(--s3);margin-bottom:var(--s3);
+  margin-top:var(--s4);margin-bottom:var(--s3);
   overflow-wrap:break-word;text-wrap:balance;
 }
 #reader h1 i{font-size:1em;line-height:1.06;letter-spacing:-.015em;padding-bottom:.08em}
 #reader .hero .credit{
-  grid-row:3;justify-self:start;display:inline;margin-bottom:var(--s3);
+  grid-row:4;display:inline;margin-bottom:var(--s3);
   font:italic 400 17px/1.45 var(--text);color:var(--on-field-soft);
   text-decoration:underline;text-decoration-color:var(--on-field-line);text-decoration-thickness:1px;text-underline-offset:4px;
   transition:color .2s var(--ease),text-decoration-color .2s var(--ease);
 }
 #reader .hero .credit:hover{color:var(--on-field);text-decoration-color:currentColor}
 #reader .meta{
-  grid-row:5;margin-top:var(--s4);padding-top:var(--s3);
-  gap:var(--s1) var(--s4);flex-wrap:wrap;
-  border-top:1px solid var(--on-field-line);
+  grid-row:6;min-width:min(100% - 2*var(--pin),20rem);margin-top:var(--s3);padding-top:var(--s3);
+  justify-content:center;gap:var(--s1) var(--s3);flex-wrap:wrap;
+  border-top:1px solid var(--gilt-bright);
   font:400 15px/1.4 var(--ui);font-variant-numeric:lining-nums tabular-nums;color:var(--on-field);
 }
-#reader .meta span{display:flex;align-items:center;gap:var(--s1)}
-#reader .meta svg{width:18px;height:18px;stroke-width:1.3;color:var(--on-field-soft);flex:none}
-#reader .hero .actions{grid-row:7;margin-top:var(--s3);margin-bottom:var(--s5);flex-wrap:wrap;gap:var(--s2)}
+#reader .meta span{display:flex;align-items:center;gap:var(--s1);min-height:22px}
+#reader .meta span+span{padding-left:var(--s3);border-left:1px solid var(--gilt-bright)}
+#reader .meta svg{width:18px;height:18px;stroke-width:1.3;color:var(--gilt-bright);flex:none}
+#reader .hero .actions{
+  grid-row:8;margin-top:var(--s3);margin-bottom:calc(var(--frame) + var(--s4));
+  justify-content:center;flex-wrap:wrap;gap:var(--s2);
+}
 #reader .hero .actions button{
   min-height:52px;padding:0 var(--s4);font-size:16px;
   border-color:var(--on-field);color:var(--on-field);
@@ -151,27 +169,38 @@ html:has(#reader){scroll-padding-top:84px}
 #reader .schedule-link{
   display:inline;margin:0 0 0 var(--s1);
   font:italic 400 18px/1.4 var(--text);color:var(--on-field);
-  text-decoration:underline;text-decoration-color:var(--on-field-line);text-decoration-thickness:1px;text-underline-offset:4px;
+  text-decoration:underline;text-decoration-color:var(--gilt-bright);text-decoration-thickness:1px;text-underline-offset:4px;
 }
 #reader .schedule-link:hover{text-decoration-color:currentColor}
 
-/* the standfirst and the pull-quote, centred on the axis */
-#reader .hero>div:first-child>:is(p,blockquote){
-  grid-column:1/-1;justify-self:center;margin-inline:var(--edge);text-align:center;text-wrap:balance;
-}
+/* the standfirst: set left in a measure centred on the axis, opened by a three-line capital */
+#reader .hero>div:first-child>:is(p,blockquote){grid-column:1/-1;margin-inline:var(--edge)}
+#reader .hero>div:first-child>p{text-align:left}
 #reader .hero p{
-  grid-row:8;max-width:31em;margin-top:var(--s6);margin-bottom:0;
-  font:400 clamp(21px,2.05vw,29px)/1.45 var(--text);color:var(--ink);
+  grid-row:9;display:flow-root;width:calc(100% - 2*var(--edge));max-width:22em;
+  margin-top:var(--s6);margin-bottom:0;
+  font:400 clamp(20px,1.85vw,26px)/1.5 var(--text);color:var(--ink);text-align:left;text-wrap:pretty;
 }
+#reader .hero p::first-letter{
+  float:left;margin:.07em .09em 0 -.02em;
+  font:400 5.05em/.8 var(--display);color:var(--red);
+}
+/* the author's remark: an engraved epigraph, a gilt lozenge on its rule above and below */
 #reader .hero blockquote{
-  grid-row:9;max-width:23em;margin-top:var(--s4);margin-bottom:var(--s6);padding-top:var(--s4);
-  font:italic 400 clamp(26px,2.9vw,42px)/1.18 var(--display);letter-spacing:-.012em;color:var(--red);
-  background:linear-gradient(var(--red),var(--red)) top center/55px 3px no-repeat;   /* a short heavy rule */
+  grid-row:10;max-width:21em;margin-top:var(--s5);margin-bottom:var(--s6);padding:0;
+  font:italic 400 clamp(28px,3.4vw,50px)/1.18 var(--display);letter-spacing:-.012em;color:var(--red);
+  text-align:center;text-wrap:balance;
 }
+#reader .hero blockquote:before,
+#reader .hero blockquote:after{
+  content:"";display:block;width:144px;max-width:100%;height:9px;margin:0 auto var(--s4);
+  background:var(--gilt);-webkit-mask:var(--orn);mask:var(--orn);
+}
+#reader .hero blockquote:after{margin:var(--s4) auto 0}
 
 /* the photograph is the room */
 #reader .photo{
-  grid-column:2;grid-row:1/8;position:relative;min-width:0;overflow:hidden;
+  grid-column:2;grid-row:1/9;position:relative;min-width:0;overflow:hidden;
   min-height:clamp(540px,calc(100vh - var(--bar) - var(--row)),940px);
   min-height:clamp(540px,calc(100svh - var(--bar) - var(--row)),940px);
   background:var(--red-deep);
@@ -191,24 +220,26 @@ html:has(#reader){scroll-padding-top:84px}
   color:var(--red);font:600 14px var(--text);
 }
 #approval [fill]:not(g){fill:var(--plaster)}
+#approval circle:nth-of-type(-n+2){stroke:var(--gilt)}        /* the rim, struck in brass */
+#approval g text:last-of-type{fill:var(--gilt)}
 #favourite{
   top:4%;left:4%;width:clamp(108px,21%,160px);transform:rotate(-11deg);
-  color:var(--gilt);font:600 14px var(--text);
+  color:var(--gilt-bright);font:600 14px var(--text);
 }
-#favourite circle:first-of-type{fill:var(--ink);stroke:var(--gilt)}
-#favourite g{fill:var(--plaster)}
-#favourite g path{fill:var(--gilt)}
+#favourite circle:first-of-type{fill:var(--red-deep);stroke:var(--gilt-bright)}
+#favourite g{fill:var(--on-field)}
+#favourite g :is(path,circle){fill:var(--gilt-bright)}
 
 /* preparation picker: a three-bay segmented control, inverted because it stands on the field */
 #reader .preparations{
-  grid-row:6;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
-  margin-top:var(--s3);border:1px solid var(--on-field);
+  grid-row:7;justify-self:stretch;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  margin-top:var(--s3);border:1px solid var(--gilt-bright);
 }
 #reader .preparations a{
   display:block;padding:var(--s2) var(--s1) 14px;text-align:center;color:var(--on-field);
   transition:background-color .2s var(--ease);
 }
-#reader .preparations a+a{border-left:1px solid var(--on-field)}
+#reader .preparations a+a{border-left:1px solid var(--gilt-bright)}
 #reader .preparations b{display:block;font:400 22px/1.15 var(--display);letter-spacing:-.012em}
 #reader .preparations span{display:block;margin-top:5px;font:400 13px/1.35 var(--ui);color:var(--on-field-soft)}
 #reader .preparations a:hover{background:var(--veil);text-decoration:none}
@@ -353,6 +384,7 @@ html:has(#reader){scroll-padding-top:84px}
   margin:var(--s5) 0 0;padding:var(--s3) var(--s3) calc(var(--s3) + 2px);
   font:italic 400 clamp(30px,3.1vw,46px)/1.05 var(--display);letter-spacing:-.015em;
   background:var(--field);color:var(--on-field);
+  outline:1px solid var(--gilt-bright);outline-offset:-7px;      /* a plaque: one gilt line set in */
   break-after:avoid;
 }
 #steps>h4:first-child{margin-top:0}
@@ -421,11 +453,16 @@ html:has(#reader){scroll-padding-top:84px}
 /* ── 6 · Footer: the closing façade ──────────────────────────────────── */
 
 #reader>footer{
+  position:relative;
   width:100%;max-width:none;
   flex-direction:column;justify-content:center;gap:var(--s4);
   padding:var(--s6) var(--pad) var(--s5);
   background:var(--field);
   font:italic 400 clamp(44px,9vw,150px)/.95 var(--display);letter-spacing:-.02em;color:var(--on-field);text-align:center;
+}
+#reader>footer:after{                          /* the cover frame again, to close the book */
+  content:"";position:absolute;inset:18px;pointer-events:none;
+  border:1px solid var(--gilt-bright);outline:1px solid var(--gilt-bright);outline-offset:-7px;
 }
 #reader>footer a{
   min-height:var(--row);padding:0 var(--s2);
@@ -434,114 +471,117 @@ html:has(#reader){scroll-padding-top:84px}
 }
 #reader>footer a:hover{text-decoration:none;color:var(--on-field)}
 
-/* ── 7 · The cooking view: one step, one slide ───────────────────────── */
+/* ── 7 · The cooking view: one step, one calm page ──────────────────── */
 
+/* Cream, ink and nothing else: read from a metre away, with wet hands. Burgundy only where it
+   tells the cook something: the top band, the step's name, the progress line, the way forward. */
 #guide{
   --gpad:max(5.5vw,calc(50vw - 560px));
+  --gtop:72px;
   position:fixed;inset:0;margin:0;
   width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;
   padding:0;border:0;border-radius:0;
-  background:var(--field);color:var(--on-field);
+  background:var(--paper);color:var(--ink);
   overflow-y:auto;overscroll-behavior:contain;
-  scrollbar-color:var(--on-field-line) transparent;
+  scrollbar-color:var(--line) transparent;
 }
 #guide[open]{display:flex;flex-direction:column;animation:guide-in .3s var(--ease)}
-#guide::backdrop{background:var(--field)}
+#guide::backdrop{background:var(--paper)}
 @keyframes guide-in{from{opacity:0;transform:scale(1.015)}to{opacity:1;transform:none}}
 
 #guide .top{
   position:sticky;top:0;z-index:1;flex:none;
   display:flex;align-items:center;justify-content:space-between;
-  min-height:72px;padding:0 var(--gpad);
-  background:var(--field);
+  min-height:var(--gtop);padding:5px var(--gpad) 0;
+  background:var(--paper);
+  box-shadow:inset 0 5px var(--red);            /* the thin burgundy band: all the ceremony here */
 }
-#guide #count{font:500 14px/1 var(--ui);letter-spacing:.1em;text-transform:uppercase;color:var(--on-field)}
+#guide #count{font:600 15px/1 var(--ui);letter-spacing:.1em;text-transform:uppercase;color:var(--ink)}
 #reader #close{
-  width:52px;height:52px;min-height:0;padding:0 0 4px;border:1px solid var(--on-field-line);border-radius:50%;
-  font:200 34px/1 var(--ui);color:var(--on-field);
-  transition:background-color .2s var(--ease),border-color .2s var(--ease),color .2s var(--ease);
+  width:52px;height:52px;min-height:0;padding:0 0 4px;border:1.5px solid var(--red);border-radius:50%;
+  font:300 34px/1 var(--ui);color:var(--red);background:var(--plaster);
+  transition:background-color .2s var(--ease),color .2s var(--ease);
 }
-#reader #close:hover{background:var(--on-field);border-color:var(--on-field);color:var(--red)}
 #bar{
   -webkit-appearance:none;appearance:none;flex:none;display:block;
-  position:sticky;top:72px;z-index:1;
-  width:100%;height:3px;margin:0;
-  border:0;background:var(--on-field-line);color:var(--on-field);accent-color:var(--on-field);
+  position:sticky;top:var(--gtop);z-index:1;
+  width:100%;height:4px;margin:0;
+  border:0;background:var(--line);color:var(--red);accent-color:var(--red);
 }
-#bar::-webkit-progress-bar{background:var(--on-field-line)}
-#bar::-webkit-progress-value{background:var(--on-field);transition:width .35s var(--ease)}
-#bar::-moz-progress-bar{background:var(--on-field)}
+#bar::-webkit-progress-bar{background:var(--line)}
+#bar::-webkit-progress-value{background:var(--red);transition:width .35s var(--ease)}
+#bar::-moz-progress-bar{background:var(--red)}
 
 #current{
   flex:0 0 auto;width:100%;margin-block:auto;
   padding:var(--s5) var(--gpad);
-  font:400 clamp(21px,1.9vw,27px)/1.5 var(--text);color:var(--on-field);
+  font:400 clamp(21px,1.9vw,27px)/1.56 var(--text);color:var(--ink);
 }
-#current .time{margin:0 0 var(--s3);font-size:15px;letter-spacing:.04em;color:var(--on-field-soft)}
+#current .time{margin:0 0 var(--s3);font-size:16px;font-weight:500;letter-spacing:.03em;color:var(--ink-soft)}
 #current h3{
   margin:0 0 var(--s4);
-  font-size:clamp(44px,7.6vw,124px);line-height:.94;letter-spacing:-.022em;color:var(--on-field);
+  font-size:clamp(44px,7.6vw,124px);line-height:.94;letter-spacing:-.022em;color:var(--red);
   text-wrap:balance;
 }
-#current :is(p,ul){max-width:35em}
+#current :is(p,ul){max-width:58ch}
 #current li{margin-bottom:var(--s2)}
-#current li::marker{color:var(--on-field-soft);font-size:.7em}
+#current li::marker{color:var(--red);font-size:.7em}
 #current aside{
-  max-width:33em;margin:var(--s4) 0 0;padding:2px 0 2px var(--s3);
-  border-left:3px solid var(--on-field);
-  font:italic 400 .88em/1.5 var(--text);color:var(--on-field);
+  max-width:56ch;margin:var(--s4) 0 0;padding:2px 0 2px var(--s3);
+  border-left:3px solid var(--red);
+  font:italic 400 .92em/1.5 var(--text);color:var(--ink);
 }
 #current label.stage{gap:.32em;margin:0;padding:0}
 #reader #current .stage input[type=checkbox]{
   font:inherit;width:.5em;height:.5em;min-width:30px;min-height:30px;margin-top:.2em;
-  border:2px solid var(--on-field);
+  border:2px solid var(--red);
 }
-#reader #current .stage input[type=checkbox]:checked{background:var(--on-field);border-color:var(--on-field)}
-#reader #current label:hover input[type=checkbox]:not(:checked){border-color:var(--on-field);box-shadow:inset 0 0 0 2px var(--on-field)}
-#reader #current label:has(input:focus-visible){outline-color:var(--on-field)}
-#reader #current .stage input:checked+span{color:var(--on-field-soft)}
+#reader #current .stage input:checked+span{color:var(--zinc)}
 
 #guide .actions{
   position:sticky;bottom:0;flex:none;
   display:grid;grid-template-columns:minmax(0,38.2fr) minmax(0,61.8fr);gap:var(--s2);
   margin:0;padding:var(--s3) var(--gpad) max(var(--s3),env(safe-area-inset-bottom));
-  background:var(--field);
+  background:var(--paper);border-top:1px solid var(--line);
 }
 #reader #guide .actions button{
   min-height:68px;padding:0 var(--s2);
-  font:500 18px/1 var(--ui);letter-spacing:.01em;
-  border:1.5px solid var(--on-field);color:var(--on-field);background:transparent;
+  font:600 19px/1 var(--ui);letter-spacing:.01em;
+  border-width:1.5px;
 }
-#reader #guide .actions button:not(.primary):not(:disabled):hover{background:var(--veil)}
-#reader #guide .actions .primary{background:var(--on-field);color:var(--red)}
-#reader #guide .actions .primary:hover{background:var(--plaster);border-color:var(--plaster)}
-#reader #guide .actions button:not(:disabled):active{background:var(--on-field-soft);border-color:var(--on-field-soft);color:var(--red-deep)}
+#reader #guide .actions .primary{color:var(--on-field)}
 
 /* ── 8 · Breakpoints ─────────────────────────────────────────────────── */
 
 @media(max-width:1100px){
   #reader{--gutter:7rem}
-  #reader .hero{--inset:var(--s4)}
+  #reader .hero{--pin:44px}
   #reader .content{gap:var(--s4)}
   #reader h2{font-size:min(calc((100cqi - var(--s4))*.382/5.2),118px)}
+}
+
+/* where the particulars cannot be sure of one line, they stand one above the other (no divider) */
+@media(min-width:901px) and (max-width:1250px),(max-width:640px){
+  #reader .meta{flex-direction:column;gap:var(--s1)}
+  #reader .meta span+span{padding-left:0;border-left:0}
 }
 
 /* one column: photograph, then the title field, then the standfirst */
 @media(max-width:900px){
   #reader .hero{
-    --inset:var(--edge);
+    --frame:12px;--pin:max(var(--edge),36px);
     grid-template-columns:minmax(0,1fr);grid-template-rows:none;
   }
-  #reader .hero:before{grid-row:2/8}
+  #reader .hero:before,#reader .hero:after{grid-row:2/8}
   #reader .photo{grid-column:1;grid-row:1;min-height:0;aspect-ratio:4/3}
-  #reader .tag{grid-row:2;margin-top:var(--s4)}
-  #reader h1{grid-row:3;font-size:clamp(44px,calc((100cqi - 2*var(--edge))/5.9),100px)}
+  #reader .tag{grid-row:2}
+  #reader h1{grid-row:3;font-size:clamp(44px,calc((100cqi - 2*var(--pin))/5.9),100px)}
   #reader .hero .credit{grid-row:4}
   #reader .meta{grid-row:5;margin-top:var(--s2)}
   #reader .preparations{grid-row:6}
-  #reader .hero .actions{grid-row:7;margin-bottom:var(--s4)}
-  #reader .hero p{margin-top:var(--s5)}
-  #reader .hero blockquote{margin-bottom:var(--s5)}
+  #reader .hero .actions{grid-row:7}
+  #reader .hero p{grid-row:8;margin-top:var(--s5)}
+  #reader .hero blockquote{grid-row:9;margin-top:var(--s4);margin-bottom:var(--s5)}
 
   #reader .content{display:block;padding:var(--s5) var(--pad) var(--s6)}
   #reader h2{font-size:clamp(56px,17.5cqi,118px)}
@@ -586,13 +626,13 @@ html:has(#reader){scroll-padding-top:84px}
   #reader .preparations b{font-size:18px}
   #reader .preparations span{font-size:12.5px}
   #reader>footer{padding-top:var(--s5);padding-bottom:var(--s4);gap:var(--s3)}
+  #reader>footer:after{inset:12px}
 
-  #guide .top{min-height:60px}
-  #bar{top:60px}
+  #guide{--gtop:62px}
   #reader #close{width:44px;height:44px;font-size:30px}
   #current{padding:var(--s4) var(--gpad)}
   #current h3{font-size:clamp(40px,12.5vw,64px);margin-bottom:var(--s3)}
-  #reader #guide .actions button{min-height:60px;font-size:17px}
+  #reader #guide .actions button{min-height:64px;font-size:18px}
   #guide .actions{padding-top:var(--s2)}
 }
 
@@ -601,7 +641,8 @@ html:has(#reader){scroll-padding-top:84px}
   #reader .preparations a{padding-inline:3px}
   #reader .preparations b{font-size:16.5px}
   .supper #list label>span{grid-template-columns:4.9em minmax(0,1fr)}
-  #reader .hero .actions button{padding:0 var(--s2)}
+  #reader .hero .actions{gap:var(--s1)}
+  #reader .hero .actions button{padding:0 11px;font-size:15px}
 }
 
 /* ── 9 · Print: a clean black-on-white recipe ────────────────────────── */
@@ -676,13 +717,18 @@ html:has(#reader){scroll-padding-top:84px}
   #reader .stage input[type=checkbox]{width:10pt;height:10pt;margin-top:3pt}
   /* the fields and the spread fold back to plain black on white */
   #reader .hero{container-type:normal}
-  #reader .hero:before{display:none}
+  #reader .hero:before,#reader .hero:after,#reader .tag:after,#reader .hero blockquote:before,#reader .hero blockquote:after{display:none}
+  #reader .hero p::first-letter{float:none;margin:0;font:inherit;color:inherit}
+  #reader>header{box-shadow:none}
+  #reader .meta{justify-content:flex-start;min-width:0}
+  #reader .meta span+span{border-left:0;padding-left:0}
+  #steps h4{outline:0}
   #reader .hero>div:first-child{display:block}
-  #reader .hero>div:first-child>*{margin-left:0;margin-right:0}
+  #reader .hero>div:first-child>*{margin-left:0;margin-right:0;text-align:left;justify-self:auto}
   #reader .tag{margin-top:0}
   #reader h1{line-height:1.05}
   #reader h1 i{line-height:inherit;padding:0}
-  #reader .hero>div:first-child>:is(p,blockquote){margin:0 0 8pt;padding:0;max-width:none;justify-self:auto;text-align:left;text-wrap:pretty;background:none;letter-spacing:0}
+  #reader .hero>div:first-child>:is(p,blockquote){display:block;width:auto;margin:0 0 8pt;padding:0;max-width:none;justify-self:auto;text-align:left;text-wrap:pretty;background:none;letter-spacing:0}
   #reader .hero .credit{display:inline-block;margin:0 0 6pt}
   #reader .preparations a[aria-current],#reader .preparations a[aria-current] b{background:none;color:#000}
   #reader .hero blockquote{font-family:var(--text);line-height:1.45;border:0}

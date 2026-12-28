@@ -21,6 +21,7 @@
   --on-field:#fbf1de;     /* cream type on a burgundy field */
   --on-field-soft:#e3c9b4;/* secondary type on a burgundy field (AA) */
   --on-field-line:#a8555a;/* hairlines on a burgundy field */
+  --gilt-bright:#d9b56a;  /* brass line-work on burgundy fields */
   /* type */
   --display:'Bodoni Moda',Didot,'Bodoni 72','Bodoni MT',Georgia,serif;
   --text:'Spectral',Georgia,'Times New Roman',serif;

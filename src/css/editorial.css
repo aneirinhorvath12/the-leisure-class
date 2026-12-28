@@ -2,53 +2,67 @@
    Everything is scoped under .rules, .endorsements or .perfumes.
    Round two: monumental titles, full-bleed plates, one burgundy field per page.
    Full bleed = negative inline margins equal to the shell's gutter (--g). */
-.rules,.endorsements,.perfumes{--bleed:calc(-1*var(--g,5.5vw));--gilt-on-field:#ecc97a}
+/* Round three: ceremony. --fr = inset of the book-cover frame; --loz = a hairline with one centred lozenge (clip an 11px-high block with it). */
+.rules,.endorsements,.perfumes{--bleed:calc(-1*var(--g,5.5vw));--fr:clamp(11px,1.25vw,18px);
+  --loz:polygon(0 5px,calc(50% - 15px) 5px,calc(50% - 15px) 5.5px,calc(50% - 5.5px) 5.5px,50% 0,calc(50% + 5.5px) 5.5px,calc(50% + 15px) 5.5px,calc(50% + 15px) 5px,100% 5px,100% 6px,calc(50% + 15px) 6px,calc(50% + 15px) 5.5px,calc(50% + 5.5px) 5.5px,50% 11px,calc(50% - 5.5px) 5.5px,calc(50% - 15px) 5.5px,calc(50% - 15px) 6px,0 6px)}
+/* the book-cover frame: a gilt line and a second hairline 5px inside it */
+.rules-intro:after,.endorsements li:before,.perfumes #grand-budapest .bottle-gallery article:after,.perfumes .wish-bleue:after{content:'';border:1px solid var(--gilt-bright);outline:1px solid var(--gilt-bright);outline-offset:-6px;pointer-events:none}
 
 /* ───────────── The Rules: a manifesto ───────────── */
 .rules{margin:0;color:var(--ink);font:19px/1.6 var(--text)}
 .rules-intro{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}
 .rules-intro>div{display:contents}
-.rules .tag{order:1;display:block;margin:var(--s5) 0 0;font:italic 400 clamp(18px,1.6vw,22px)/1.4 var(--text);letter-spacing:0;text-transform:none;color:var(--red)}
-.rules h2{order:2;margin:var(--s3) 0 var(--s5);font-size:clamp(64px,20.5vw,290px);font-weight:400;line-height:.86;letter-spacing:-.03em;white-space:nowrap;color:var(--red)}
+.rules-intro>div>*,.rules figure{grid-column:1}
+.rules .tag{grid-row:1;display:block;margin:var(--s5) 0 0;font:italic 400 clamp(18px,1.6vw,22px)/1.4 var(--text);letter-spacing:0;text-transform:none;color:var(--red)}
+.rules h2{grid-row:2;margin:var(--s3) 0 var(--s5);font-size:clamp(64px,20.5vw,290px);font-weight:400;line-height:.86;letter-spacing:-.03em;white-space:nowrap;color:var(--red)}
 .rules h2 i{padding-right:.04em}
-.rules figure{order:3;justify-self:stretch;margin:0 var(--bleed);overflow:hidden}
+.rules figure{grid-row:3;justify-self:stretch;margin:0 var(--bleed);overflow:hidden}
 .rules img{display:block;width:100%;height:min(66.6vw,86vh);object-fit:cover;animation:rules-settle 1.5s var(--ease) both}
 @keyframes rules-settle{from{transform:scale(1.07)}}
-.rules figcaption{position:relative;padding:var(--s2) var(--g,5.5vw);background:var(--field);text-align:center;font:italic 400 16px/1.4 var(--text);color:var(--on-field-soft)}
+.rules figcaption{position:relative;padding:var(--s3) var(--g,5.5vw) var(--s2);background:var(--field);text-align:center;font:italic 400 17px/1.4 var(--text);letter-spacing:.02em;color:var(--on-field-soft);text-wrap:balance}
 .rules p{margin:0 0 .75em;text-wrap:pretty}
 .rules p:last-child{margin-bottom:0}
 /* the statement: one burgundy field, hung directly beneath the plate */
-.rules-intro p{order:4;justify-self:stretch;margin:0 var(--bleed);padding:var(--s6) max(var(--g,5.5vw),50vw - 15em) 0;background:var(--field);font-size:clamp(21px,2.3vw,32px);line-height:1.42;color:var(--on-field);text-wrap:balance}
-.rules-intro .principle{order:5;padding:var(--s4) var(--g,5.5vw) var(--s6);font:italic 400 clamp(34px,5.6vw,84px)/1.02 var(--display);letter-spacing:-.02em;color:var(--on-field)}
+.rules-intro p{grid-row:4;justify-self:stretch;margin:0 var(--bleed);padding:calc(var(--fr) + var(--s6)) max(var(--fr) + 28px,50vw - 11.75em) 0;background:var(--field);text-align:left;font-size:clamp(21px,2.3vw,32px);line-height:1.42;color:var(--on-field);text-wrap:pretty}
+.rules-intro p:not(.principle):first-letter{float:left;margin:.03em .12em 0 0;font:400 4.5em/.8 var(--display);color:var(--on-field)}
+/* the epigraph */
+.rules-intro .principle{grid-row:5;padding:var(--s5) calc(var(--fr) + 28px) calc(var(--fr) + var(--s6));text-align:center;font:italic 400 clamp(34px,5.6vw,84px)/1.02 var(--display);letter-spacing:-.02em;color:var(--on-field);text-wrap:balance}
+.rules-intro .principle:before,.rules-intro .principle:after{content:'';display:block;width:89px;height:1px;margin:0 auto var(--s4);background:var(--gilt-bright)}
+.rules-intro .principle:after{margin:var(--s4) auto 0}
+.rules-intro:after{grid-area:4/1/6/2;justify-self:stretch;margin:var(--fr) calc(var(--bleed) + var(--fr))}
 .rules ol{max-width:1040px;list-style:none;margin:var(--s7) auto 0;padding:0;counter-reset:rule}
-.rules li{display:grid;grid-template-columns:clamp(132px,19vw,270px) minmax(0,1fr);align-content:start;counter-increment:rule;padding:0 0 var(--s6);break-inside:avoid}
+/* the charter opens and closes on a lozenge; articles are parted by a gilt hairline */
+.rules ol:before,.rules ol:after{content:'';display:block;height:11px;background:var(--gilt);clip-path:var(--loz)}
+.rules li{display:grid;grid-template-columns:clamp(132px,19vw,270px) minmax(0,1fr);align-content:start;counter-increment:rule;padding:var(--s6) 0;break-inside:avoid}
+.rules li+li{border-top:1px solid color-mix(in srgb,var(--gilt) 55%,transparent)}
 .rules li>*{grid-column:2}
 .rules li:before{content:counter(rule,decimal-leading-zero);grid-column:1;grid-row:1/4;margin-top:-.02em;font:italic 400 clamp(96px,13vw,190px)/.8 var(--display);letter-spacing:-.045em;font-variant-numeric:lining-nums;color:var(--red)}
 .rules h3{margin:0 0 var(--s3);font-size:clamp(36px,4.5vw,60px);line-height:1;letter-spacing:-.022em;color:var(--ink)}
 .rules li p{max-width:33em}
 /* the second paragraph is always the caveat: set it as an annotation */
-.rules li p:last-child{font-style:italic;color:var(--red)}
+.rules li p:last-child{margin-top:var(--s2);padding-top:var(--s2);background:linear-gradient(var(--gilt),var(--gilt)) 0 0/55px 1px no-repeat;font-size:.9em;font-style:italic;color:var(--red)}
 .rules a{display:inline;font:inherit;color:var(--red);text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:color-mix(in srgb,currentColor 45%,transparent);text-underline-offset:.22em;transition:text-decoration-color .2s var(--ease)}
 .rules a:hover{text-decoration-color:currentColor}
-.rules .postscript{margin:var(--s5) 0 0;padding:var(--s6) 0 var(--s5);border-top:3px solid var(--red);text-align:center;break-inside:avoid}
+.rules .postscript{margin:0;padding:var(--s7) 0 var(--s5);text-align:center;break-inside:avoid}
 .rules .postscript p{max-width:31em;margin-inline:auto}
 .rules .postscript h3{font-size:clamp(40px,6vw,92px);font-style:italic;line-height:1;color:var(--red);margin:0 0 var(--s4)}
 .rules .postscript p+h3{margin-top:var(--s6)}
 .rules .postscript strong{font-weight:600}
 .rules .gold-star{color:var(--gilt)}
-.rules .postscript .signature{max-width:none;margin-top:var(--s5);font:italic 400 clamp(104px,23vw,330px)/.9 var(--display);letter-spacing:-.035em;color:var(--red)}
+.rules .postscript .signature:before{content:'';display:block;width:89px;height:1px;margin:0 auto var(--s5);background:var(--gilt)}
+.rules .postscript .signature{max-width:none;margin-top:var(--s6);font:italic 400 clamp(104px,23vw,330px)/.9 var(--display);letter-spacing:-.035em;color:var(--red)}
 @media(max-width:560px){
   .rules{font-size:18px}
   .rules .tag{margin-top:var(--s4)}
   .rules h2{font-size:38vw;white-space:normal;margin-bottom:var(--s4)}
   .rules h2 i{display:block;padding:0 0 .05em}
   .rules img{height:74vw}
-  .rules-intro p{padding-top:var(--s5);text-wrap:pretty}
-  .rules-intro .principle{padding-bottom:var(--s5)}
+  .rules-intro p{padding-top:calc(var(--fr) + var(--s5))}
+  .rules-intro .principle{padding-top:var(--s4);padding-bottom:calc(var(--fr) + var(--s5))}
   .rules ol{margin-top:var(--s6)}
-  .rules li{display:block;padding-bottom:var(--s5)}
+  .rules li{display:block;padding-block:var(--s5)}
   .rules li:before{display:block;margin:0 0 var(--s3);font-size:112px}
-  .rules .postscript{padding-top:var(--s5)}
+  .rules .postscript{padding-top:var(--s6)}
 }
 @media(prefers-reduced-motion:reduce){.rules img{animation:none}}
 @media print{
@@ -57,10 +71,15 @@
   .rules figure,.rules-intro p{margin-inline:0}
   .rules img{height:auto;animation:none}
   .rules figcaption,.rules-intro p,.rules-intro .principle{background:none;color:#000;padding:8pt 0}
+  .rules-intro:after,.rules-intro .principle:before,.rules-intro .principle:after,.rules ol:before,.rules ol:after,.rules .postscript .signature:before{display:none}
+  .rules-intro p:not(.principle):first-letter{color:#000}
+  .rules li+li{border-top:0}
+  .rules li p:last-child{background:none;padding-top:0}
+  .rules .postscript{padding-top:18pt}
   .rules-intro p{font-size:13pt}
   .rules-intro .principle{font-size:20pt}
   .rules ol{margin-top:18pt}
-  .rules li{grid-template-columns:54pt minmax(0,1fr);padding-bottom:14pt}
+  .rules li{grid-template-columns:54pt minmax(0,1fr);padding:0 0 14pt}
   .rules li:before{font-size:34pt}
   .rules h3{font-size:18pt}
   .rules .postscript h3{font-size:20pt}
@@ -74,26 +93,29 @@
 .endorsements>p{margin-top:var(--s4);font-style:italic;color:var(--ink)}
 .endorsements ol{list-style:none;margin:var(--s6) 0 0;padding:0}
 .endorsements li{position:relative;margin:var(--s4) 0 0;padding:clamp(55px,9vw,144px) clamp(26px,6vw,96px) clamp(55px,8vw,120px);background:var(--field);color:var(--on-field);break-inside:avoid}
-/* the engraver's inner line */
-.endorsements li:before{content:'';position:absolute;inset:clamp(8px,1vw,14px);border:1px solid var(--on-field-line);pointer-events:none}
+.endorsements li:before{position:absolute;inset:var(--fr)}
 .endorsements li>*{position:relative}
-.endorsements .tag{margin:0;font:500 13px/1.4 var(--ui);letter-spacing:.12em;text-transform:uppercase;color:var(--on-field-soft)}
+.endorsements .tag{display:flex;align-items:center;justify-content:center;gap:var(--s3);margin:0;font:500 13px/1.4 var(--ui);letter-spacing:.12em;text-transform:uppercase;color:var(--on-field-soft)}
+.endorsements .tag:before,.endorsements .tag:after{content:'';flex:none;width:clamp(21px,5vw,55px);height:1px;background:var(--gilt-bright)}
 .endorsements h3{margin:var(--s4) 0 0;font-size:clamp(50px,10.4vw,156px);font-weight:400;line-height:.9;letter-spacing:-.028em;color:var(--on-field)}
 .endorsements li p{margin-top:var(--s4);font-size:clamp(20px,2vw,28px);color:var(--on-field-soft)}
-.endorsements blockquote{max-width:21em;margin:var(--s6) auto var(--s5);font:italic 400 clamp(24px,3.3vw,46px)/1.3 var(--text);color:var(--on-field);text-wrap:balance}
+/* the epigraph */
+.endorsements blockquote{max-width:19em;margin:var(--s5) auto var(--s5);font:italic 400 clamp(25px,3.5vw,50px)/1.22 var(--display);letter-spacing:-.012em;color:var(--on-field);text-wrap:balance}
+.endorsements blockquote:before,.endorsements blockquote:after{content:'';display:block;width:144px;max-width:60%;margin:0 auto var(--s4);background:var(--gilt-bright)}
+.endorsements blockquote:before{height:11px;clip-path:var(--loz)}
+.endorsements blockquote:after{width:89px;height:1px;margin:var(--s4) auto 0}
 .endorsements a{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:var(--s2) var(--s4);border:1px solid var(--on-field);font:500 15px/1.4 var(--ui);letter-spacing:.02em;color:var(--on-field);text-decoration:none;transition:background-color .2s var(--ease),color .2s var(--ease)}
 .endorsements a:hover,.endorsements a:active{background:var(--on-field);color:var(--field);text-decoration:none}
 .endorsements a:focus-visible{outline-color:var(--on-field)}
 @media(max-width:560px){
   .endorsements h2{margin-top:var(--s4)}
   .endorsements ol{margin-top:var(--s5)}
-  .endorsements li{margin-inline:var(--bleed)}
-  .endorsements li:before{display:none}
+  .endorsements li{margin-inline:var(--bleed);padding-inline:calc(var(--fr) + 22px)}
 }
 @media print{
   .endorsements h2{font-size:44pt;margin-inline:0}
   .endorsements li{background:none;color:#000;border:1pt solid #000;padding:24pt}
-  .endorsements li:before{display:none}
+  .endorsements li:before,.endorsements .tag:before,.endorsements .tag:after,.endorsements blockquote:before,.endorsements blockquote:after{display:none}
   .endorsements h3,.endorsements .tag,.endorsements li p,.endorsements blockquote,.endorsements a{color:#000}
   .endorsements h3{font-size:30pt}
   .endorsements blockquote{font-size:14pt;margin-block:14pt}
@@ -116,11 +138,14 @@
 .perfumes .scent-family{scroll-margin-top:var(--s4)}
 .perfumes .scent-family h3{margin:var(--s7) 0 var(--s5);text-align:center;font:italic 400 clamp(44px,6.6vw,100px)/.98 var(--display);letter-spacing:-.025em;color:var(--red);text-wrap:balance}
 .perfumes #scent-count:not(:empty)~.scent-family h3{margin-top:var(--s6)}
+/* each family opens on a short gilt rule; the first and the wishlist carry the lozenge */
+.perfumes .scent-family h3:before{content:'';display:block;width:144px;height:1px;margin:0 auto var(--s5);background:var(--gilt)}
+.perfumes #permanent h3:before,.perfumes #wishlist h3:before{height:11px;margin-bottom:calc(var(--s5) - 5px);clip-path:var(--loz)}
 
 /* bottles. Base (narrow, or filtered): one per row, picture bleeding off an edge, words beside it. */
 .perfumes article{margin:0;padding:0;border:0;break-inside:avoid;text-align:center}
 .perfumes article img{display:block;width:100%;height:auto;margin:0}
-.perfumes article span{display:block;font:500 13px/1.4 var(--ui);letter-spacing:.12em;text-transform:uppercase;color:var(--zinc)}
+.perfumes article span{display:block;font:500 12px/1.4 var(--ui);letter-spacing:.12em;text-transform:uppercase;color:var(--zinc)}
 .perfumes h4{margin:var(--s2) 0 0;font:400 clamp(34px,4vw,56px)/1 var(--display);letter-spacing:-.022em;color:var(--ink);text-wrap:balance}
 .perfumes article p{margin:var(--s3) auto 0;max-width:27em;font:400 18px/1.6 var(--text);color:var(--ink);text-wrap:pretty}
 .perfumes article .scent-notes{margin:var(--s2) auto 0;font:italic 400 17px/1.5 var(--text);color:var(--red)}
@@ -158,15 +183,20 @@
 .perfumes #scent-count~#grand-budapest .bottle-gallery.bottle-gallery{display:block;margin-inline:var(--bleed)}
 .perfumes #scent-count~#grand-budapest .bottle-gallery article{display:grid;grid-template:1fr 1fr/minmax(0,61.8fr) minmax(0,38.2fr);grid-row:auto;align-items:center;padding:0;background:var(--field);color:var(--on-field)}
 .perfumes #scent-count~#grand-budapest .bottle-gallery article img{grid-area:1/1/3/2;height:min(61.8vw,92vh);max-height:none;object-fit:cover}
-.perfumes #scent-count~#grand-budapest .bottle-gallery article>div{grid-area:1/2;align-self:end;padding:0 var(--s4)}
-.perfumes #scent-count~#grand-budapest .bottle-gallery article>p{grid-area:2/2;align-self:start;padding:0 var(--s4);color:var(--on-field);font-size:clamp(18px,1.6vw,22px)}
+.perfumes #scent-count~#grand-budapest .bottle-gallery article:after{grid-area:1/2/3/3;align-self:stretch;margin:var(--fr)}
+.perfumes #scent-count~#grand-budapest .bottle-gallery article>div{grid-area:1/2;align-self:end;padding:0 calc(var(--fr) + var(--s4))}
+.perfumes #scent-count~#grand-budapest .bottle-gallery article>p{grid-area:2/2;align-self:start;padding:0 calc(var(--fr) + var(--s4));color:var(--on-field);font-size:clamp(18px,1.6vw,22px)}
 .perfumes #scent-count~#grand-budapest .bottle-gallery h4{font-size:clamp(44px,5.4vw,84px);font-style:italic;line-height:.96;color:var(--on-field)}
 .perfumes #scent-count~#grand-budapest article span,.perfumes #scent-count~#grand-budapest .bottle-gallery .scent-notes{color:var(--on-field-soft)}
-@media(max-width:760px){
-  .perfumes #scent-count~#grand-budapest .bottle-gallery article{display:block;padding-bottom:var(--s5)}
-  .perfumes #scent-count~#grand-budapest .bottle-gallery article img{height:auto}
-  .perfumes #scent-count~#grand-budapest .bottle-gallery article>div{padding:var(--s5) var(--g,5.5vw) 0}
-  .perfumes #scent-count~#grand-budapest .bottle-gallery article>p{padding:0 var(--g,5.5vw)}
+/* on a field the house label is flanked by gilt hairlines */
+.perfumes #grand-budapest article span,.perfumes .wish-bleue span{display:flex;align-items:center;justify-content:center;gap:var(--s3)}
+.perfumes #grand-budapest article span:before,.perfumes #grand-budapest article span:after,.perfumes .wish-bleue span:before,.perfumes .wish-bleue span:after{content:'';flex:none;width:clamp(21px,3vw,55px);height:1px;background:var(--gilt-bright)}
+@media(max-width:999px){
+  .perfumes #scent-count~#grand-budapest .bottle-gallery article{grid-template:auto auto auto/minmax(0,1fr)}
+  .perfumes #scent-count~#grand-budapest .bottle-gallery article img{grid-area:1/1;height:auto;max-height:86vh}
+  .perfumes #scent-count~#grand-budapest .bottle-gallery article:after{grid-area:2/1/4/2}
+  .perfumes #scent-count~#grand-budapest .bottle-gallery article>div{grid-area:2/1;padding:calc(var(--fr) + var(--s5)) calc(var(--fr) + 24px) 0}
+  .perfumes #scent-count~#grand-budapest .bottle-gallery article>p{grid-area:3/1;padding:0 calc(var(--fr) + 24px) calc(var(--fr) + var(--s5))}
 }
 
 /* the wishlist: a second title page */
@@ -177,11 +207,14 @@
 .perfumes .wish-list h4{margin-top:var(--s1);font-size:clamp(26px,2.8vw,40px)}
 .perfumes .wish-list .scent-notes{margin-top:var(--s1)}
 .perfumes .wish-list:not(:has(article:not([hidden]))){display:none}
-/* L'Heure Bleue: the full-bleed plate */
-.perfumes .wish-list .wish-bleue{display:block;grid-column:1/-1;grid-row:auto;margin-inline:var(--bleed)}
-.perfumes .wish-bleue span{margin-top:var(--s4)}
-.perfumes .wish-list .wish-bleue h4{margin-top:var(--s2);font-size:clamp(48px,8vw,124px);font-style:italic;line-height:.95;letter-spacing:-.028em;color:var(--red)}
-.perfumes .wish-list .wish-bleue .scent-notes{margin-top:var(--s3);font-size:clamp(17px,1.5vw,21px)}
+/* L'Heure Bleue: the full-bleed plate, with its caption on a framed burgundy field */
+.perfumes .wish-list .wish-bleue{grid-template:auto auto auto auto/minmax(0,1fr);grid-column:1/-1;grid-row:auto;margin:0 var(--bleed) var(--s6);padding:0;background:var(--field)}
+.perfumes .wish-bleue>*{grid-column:1;padding-inline:calc(var(--fr) + 24px)}
+.perfumes .wish-bleue img{grid-row:1;padding:0}
+.perfumes .wish-bleue:after{grid-area:2/1/5/2;margin:var(--fr)}
+.perfumes .wish-list .wish-bleue span{grid-row:2;margin-top:calc(var(--fr) + var(--s5));color:var(--on-field-soft)}
+.perfumes .wish-list .wish-bleue h4{grid-row:3;margin-top:var(--s3);font-size:clamp(48px,8vw,124px);font-style:italic;line-height:.95;letter-spacing:-.028em;color:var(--on-field)}
+.perfumes .wish-list .wish-bleue .scent-notes{grid-row:4;max-width:none;margin:var(--s3) 0 calc(var(--fr) + var(--s5));font-size:clamp(17px,1.5vw,21px);color:var(--on-field-soft)}
 /* the houses: two façades, edge to edge */
 .perfumes .wish-houses{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:0;margin-inline:var(--bleed)}
 .perfumes .wish-houses article{display:block;padding-bottom:0}
@@ -202,7 +235,9 @@
   .perfumes .family-links{display:none}
   .perfumes .scent-family h3{margin:24pt 0 12pt;font-size:26pt}
   .perfumes .bottle-gallery,.perfumes #scent-count~#grand-budapest .bottle-gallery.bottle-gallery,.perfumes .wish-list .wish-bleue,.perfumes .wish-houses{margin-inline:0}
-  .perfumes #scent-count~#grand-budapest .bottle-gallery article{background:none;color:#000}
+  .perfumes #scent-count~#grand-budapest .bottle-gallery article,.perfumes .wish-list .wish-bleue{background:none;color:#000}
+  .perfumes .scent-family h3:before,.perfumes #grand-budapest .bottle-gallery article:after,.perfumes .wish-bleue:after,.perfumes #grand-budapest article span:before,.perfumes #grand-budapest article span:after,.perfumes .wish-bleue span:before,.perfumes .wish-bleue span:after{display:none}
+  .perfumes .wish-list .wish-bleue h4,.perfumes .wish-bleue span,.perfumes .wish-list .wish-bleue .scent-notes{color:#000}
   .perfumes #scent-count~#grand-budapest .bottle-gallery article img{height:auto}
   .perfumes #scent-count~#grand-budapest .bottle-gallery h4,.perfumes #scent-count~#grand-budapest .bottle-gallery article>p,.perfumes #scent-count~#grand-budapest article span,.perfumes #scent-count~#grand-budapest .bottle-gallery .scent-notes{color:#000}
   .perfumes h4,.perfumes #scent-count~#grand-budapest .bottle-gallery h4,.perfumes .wish-list .wish-bleue h4{font-size:20pt}
