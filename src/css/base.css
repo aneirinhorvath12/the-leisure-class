@@ -1,5 +1,5 @@
 /* The Leisure Class — foundation.
-   Limestone, zinc, wrought iron and oxblood; Bodoni for the signage, Spectral for the reading. */
+   Warm cream, burgundy and a little brass; Bodoni for the signage, Spectral for the reading. */
 @font-face{font-family:'Bodoni Moda';font-style:normal;font-weight:400 900;font-display:swap;src:url(/bodoni-moda.woff2) format('woff2')}
 @font-face{font-family:'Bodoni Moda';font-style:italic;font-weight:400 900;font-display:swap;src:url(/bodoni-moda-italic.woff2) format('woff2')}
 @font-face{font-family:'Spectral';font-style:normal;font-weight:400;font-display:swap;src:url(/spectral.woff2) format('woff2')}
@@ -7,16 +7,16 @@
 @font-face{font-family:'Spectral';font-style:normal;font-weight:600 700;font-display:swap;src:url(/spectral-semibold.woff2) format('woff2')}
 :root{
   /* colour */
-  --paper:#f2ede2;        /* pierre de taille: the page */
-  --plaster:#fbf8f1;      /* raised surfaces, plates, dialogs */
-  --shade:#e8e0d0;        /* recessed stone: hovers, selected fields */
-  --ink:#211b19;          /* wrought iron: body text */
-  --ink-soft:#574a42;     /* secondary text (AA on paper and plaster) */
-  --red:#7b1c23;          /* oxblood: the brand, headings, actions */
-  --red-deep:#5c1218;     /* pressed / hover */
-  --zinc:#4f5d66;         /* mansard roof: meta, counts, times */
-  --gilt:#94702a;         /* brass: stars, hairline ornament only */
-  --line:#d6cab6;         /* mortar joints */
+  --paper:#fcf8ef;        /* warm cream: the page */
+  --plaster:#fffdf7;      /* raised surfaces, plates, dialogs */
+  --shade:#f1ebdd;        /* recessed: hovers, selected fields */
+  --ink:#301e19;          /* body text */
+  --ink-soft:#594438;     /* secondary text (AA on paper and plaster) */
+  --red:#851f25;          /* burgundy: the brand, headings, actions */
+  --red-deep:#65151a;     /* pressed / hover */
+  --zinc:#70594c;         /* meta, counts, times */
+  --gilt:#956417;         /* brass: stars, hairline ornament only */
+  --line:#d9ccbb;         /* hairline rules */
   /* type */
   --display:'Bodoni Moda',Didot,'Bodoni 72','Bodoni MT',Georgia,serif;
   --text:'Spectral',Georgia,'Times New Roman',serif;
