@@ -1,0 +1,60 @@
+/* The Leisure Class — foundation.
+   Limestone, zinc, wrought iron and oxblood; Bodoni for the signage, Spectral for the reading. */
+@font-face{font-family:'Bodoni Moda';font-style:normal;font-weight:400 900;font-display:swap;src:url(/bodoni-moda.woff2) format('woff2')}
+@font-face{font-family:'Bodoni Moda';font-style:italic;font-weight:400 900;font-display:swap;src:url(/bodoni-moda-italic.woff2) format('woff2')}
+@font-face{font-family:'Spectral';font-style:normal;font-weight:400;font-display:swap;src:url(/spectral.woff2) format('woff2')}
+@font-face{font-family:'Spectral';font-style:italic;font-weight:400;font-display:swap;src:url(/spectral-italic.woff2) format('woff2')}
+@font-face{font-family:'Spectral';font-style:normal;font-weight:600 700;font-display:swap;src:url(/spectral-semibold.woff2) format('woff2')}
+:root{
+  /* colour */
+  --paper:#f2ede2;        /* pierre de taille: the page */
+  --plaster:#fbf8f1;      /* raised surfaces, plates, dialogs */
+  --shade:#e8e0d0;        /* recessed stone: hovers, selected fields */
+  --ink:#211b19;          /* wrought iron: body text */
+  --ink-soft:#574a42;     /* secondary text (AA on paper and plaster) */
+  --red:#7b1c23;          /* oxblood: the brand, headings, actions */
+  --red-deep:#5c1218;     /* pressed / hover */
+  --zinc:#4f5d66;         /* mansard roof: meta, counts, times */
+  --gilt:#94702a;         /* brass: stars, hairline ornament only */
+  --line:#d6cab6;         /* mortar joints */
+  /* type */
+  --display:'Bodoni Moda',Didot,'Bodoni 72','Bodoni MT',Georgia,serif;
+  --text:'Spectral',Georgia,'Times New Roman',serif;
+  --ui:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  /* proportion: one golden section, used for every two-column split */
+  --minor:38.2%;--major:61.8%;
+  /* space, a 1.618 progression from 8px */
+  --s1:8px;--s2:13px;--s3:21px;--s4:34px;--s5:55px;--s6:89px;--s7:144px;
+  --measure:66ch;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:25px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.6 var(--text);font-optical-sizing:auto;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;font-variant-numeric:oldstyle-nums}
+::selection{background:var(--red);color:var(--plaster)}
+main,header,footer{width:89%;max-width:1330px;margin:auto}
+header,nav,.brand,.actions,.meta,button,a,footer{display:flex;align-items:center;gap:12px}
+a,button,.meta,.tag,summary,.time,footer{font:500 15px/1.4 var(--ui);font-variant-numeric:lining-nums}
+a,button{color:inherit;text-decoration:none;cursor:pointer}
+button{background:none;border:1px solid var(--red);color:var(--red);padding:12px 22px;border-radius:2px;justify-content:center;font-weight:600;letter-spacing:.01em;transition:background-color .2s var(--ease),color .2s var(--ease)}
+a:hover,button:hover{text-decoration:underline;text-underline-offset:.2em}
+button:disabled{opacity:.4;cursor:default}
+.primary{background:var(--red);color:var(--plaster)}
+.primary:hover{background:var(--red-deep)}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px;border-radius:1px}
+svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.05;margin:0;letter-spacing:-.02em;font-variant-numeric:lining-nums;text-wrap:balance}
+h1{font-size:clamp(52px,5.8vw,92px);line-height:.98;margin:24px 0;color:var(--red)}
+h1 i{display:block;font-size:.88em;line-height:1.1}
+h2{font-size:clamp(38px,3.6vw,60px);color:var(--red)}
+h3{font-size:27px;letter-spacing:-.012em;margin:22px 0 13px}
+p{margin:0 0 24px}
+summary{cursor:pointer;padding:17px 0;color:var(--red)}
+label{display:flex;align-items:baseline;gap:11px;padding:6px 0;cursor:pointer}
+input{accent-color:var(--red);width:17px;height:17px;margin:0;flex-shrink:0;transform:translateY(2px)}
+input:checked+span{text-decoration:line-through;text-decoration-color:var(--line);color:var(--ink-soft)}
+article{padding:23px 0;border-top:1px solid var(--line)}
+article h3{margin-top:10px}
+article p{margin:0}
+img{max-width:100%}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}

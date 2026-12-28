@@ -1,0 +1,84 @@
+.rules{margin:0 auto;max-width:1120px;font-size:clamp(18px,1.5vw,21px);color:#35231c}
+.rules-intro{display:grid;grid-template-columns:42% 52%;align-items:center;justify-content:space-between;padding:clamp(28px,4vw,60px) 0}
+.rules h2{font-size:clamp(65px,7vw,100px);margin:.2em 0}
+.rules p{margin:0 0 .7em;text-wrap:pretty}
+.rules p:last-child{margin-bottom:0}
+.rules .principle{font-style:italic;color:var(--red)}
+.rules figure{margin:0}
+.rules img{display:block;width:100%;height:auto}
+.rules figcaption{text-align:center;color:var(--red);font-style:italic;font-size:16px;margin-top:9px}
+.rules ol{display:grid;grid-template-columns:1fr 1fr;list-style:none;padding:0;margin:0;counter-reset:rule;column-gap:6%;border-block:3px double var(--red)}
+.rules li{padding:1.6em 0 1.8em 2.35em;position:relative;counter-increment:rule;break-inside:avoid}
+.rules li:nth-child(n+3){border-top:1px solid var(--line)}
+.rules li:before{content:counter(rule,decimal-leading-zero);position:absolute;left:0;top:2.35em;font:italic 16px Georgia,serif;color:var(--red)}
+.rules h3{font-size:clamp(28px,2.5vw,37px);margin:0 0 .5em;color:var(--red);line-height:1.12}
+.rules a{display:inline;font:inherit;text-decoration:underline;text-underline-offset:3px;color:var(--red)}
+.rules a:hover{text-decoration-thickness:2px}
+.postscript{max-width:570px;margin:2em auto;text-align:center;break-inside:avoid}
+.signature{font:italic 38px Georgia,serif;letter-spacing:-.06em;color:var(--red)}
+.rules li+li{border-top:1px solid var(--line)}.rules li:before{top:2.15em}
+}
+@media print{.rules{font-size:11pt}.rules ol{display:block}.rules li{padding-block:1em}.rules li:before{top:1em}}
+.endorsements{margin:clamp(30px,5vw,64px) auto;max-width:845px;text-align:center}
+.endorsements h2{font-size:clamp(36px,7.7vw,80px);font-style:italic}
+.endorsements p{font-size:clamp(18px,2vw,23px);margin:14px auto 0;max-width:29em}
+.endorsements>p{color:#473228}
+.endorsements ol{padding:0;margin:36px 0;list-style:none}
+.endorsements li{padding:clamp(25px,4vw,50px) 6%;margin:20px 0;color:#174d41;border:4px double currentColor;background:#f5f3e5}
+.endorsements .tag{justify-content:center;color:inherit;font-size:12px;letter-spacing:2px}
+.endorsements .tag:after,.endorsements .tag:before{content:'';width:25px;height:1px;background:currentColor}
+.endorsements h3{font-size:clamp(34px,6vw,67px);margin:24px 0 0}
+.endorsements blockquote{margin:24px auto;color:#35231c;max-width:27em;font-size:clamp(19px,2vw,25px);text-wrap:balance}
+.endorsements a{display:inline;text-decoration:underline;text-underline-offset:4px;line-height:1.8}
+.perfumes{max-width:1060px;margin:clamp(32px,5vw,64px) auto}
+.perfumes h2{text-align:center;font:italic clamp(48px,6vw,78px)/1 Georgia,serif;letter-spacing:-.045em;margin:0}
+.perfumes>p{text-align:center;margin:12px 0 36px;color:#62463d}
+.perfumes article{break-inside:avoid}
+.perfumes article span{font:600 .875rem system-ui;letter-spacing:.12em;text-transform:uppercase}
+.perfumes h4{margin:5px 0 0;font:normal clamp(27px,3vw,36px)/1.12 Georgia,serif;letter-spacing:-.03em;color:#301e19}
+.perfumes article p{font:normal 1.25rem/1.5 Georgia,serif;color:#301e19;margin:12px 0 0}
+#scent-count:not(:empty){text-align:center;margin:1em}
+.bottle-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:54px 5%}
+.bottle-gallery img{display:block;width:100%;height:auto;margin-bottom:18px}
+@media(max-width:680px){
+  .bottle-gallery{grid-template-columns:1fr;gap:38px}
+  .perfumes article p{font-size:1.125rem}
+}
+.perfumes article .scent-notes{font:1rem/1.55 Georgia,serif;color:#64483b;margin:12px 0 0;text-wrap:pretty}
+.family-links{display:flex;justify-content:center;flex-wrap:wrap;gap:10px 26px}
+.family-links a{font:1.1rem Georgia,serif;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:5px}
+.family-links a:hover{ text-decoration-color:currentColor }
+.perfumes [hidden]{display:none}
+.scent-family h3{display:flex;align-items:center;gap:4%;margin:60px 0 28px;text-wrap:balance;font:italic clamp(32px,4vw,48px)/1.15 Georgia,serif;text-align:center}
+.scent-family h3:before,.scent-family h3:after{content:'';flex:1;border-top:1px solid var(--red)}
+@media print{.family-links{display:none}}
+.family-links a{text-align:center;text-wrap:balance;line-height:1.4}
+@media(min-width:901px){
+  .bottle-gallery[data-size="3"]{grid-template-columns:repeat(3,minmax(0,1fr));gap:3%}
+  .bottle-gallery[data-size="3"] h4{font-size:clamp(26px,2.4vw,32px)}
+}
+@media(min-width:681px) and (max-width:900px){
+  .bottle-gallery[data-size="3"] article:last-child:not([hidden]):nth-child(3 of article:not([hidden])){grid-column:1/-1;width:47.5%;justify-self:center}
+}
+#grand-budapest .bottle-gallery{display:block;text-align:center}
+#grand-budapest img{margin-bottom:28px}
+#grand-budapest h4{font-size:clamp(36px,5vw,60px);font-style:italic}
+#grand-budapest article>p{max-width:42rem;margin:18px auto 0;text-wrap:pretty}
+#wishlist{margin-top:72px}
+.wish-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 5%;margin-top:30px}
+.wish-list article{border:0;padding:0;text-align:center;text-wrap:balance}
+.wish-list img{display:block;width:100%;height:auto;margin-bottom:16px}
+.wish-bleue{grid-column:1/-1}
+.wish-bleue h4{font-size:clamp(34px,4vw,48px)}
+.wish-houses{border-top:1px solid var(--line);padding-top:42px;margin-top:48px}
+.wish-list:not(:has(article:not([hidden]))){display:none}
+.wish-list:not(:has(article:not([hidden])))+.wish-houses{border:0;padding-top:0}
+@media(min-width:681px){
+.wish-list article:not(.wish-bleue):last-child:nth-child(odd of article:not([hidden],.wish-bleue)){grid-column:1/-1;width:47.5%;justify-self:center}
+}
+@media(max-width:680px){
+.wish-list{grid-template-columns:1fr;gap:36px}
+.wish-bleue img{aspect-ratio:1.65;object-fit:cover}
+}
+@media(max-width:900px){.rules ol{column-gap:4%}.rules li{padding-left:1.8em}}
+@media(max-width:760px){.rules-intro,.rules ol{display:block}.rules figure{margin-top:24px}.rules figcaption{font-size:14px}}
