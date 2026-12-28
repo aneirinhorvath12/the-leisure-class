@@ -1,0 +1,13 @@
+<div id="reader">
+<header><a href="./" class="brand"><svg viewBox="0 0 60 48" stroke-width="2"><path d="M3 36h54l-7 6H10zM8 35C8 4 52 4 52 35M13 31q1-8 9-12M28 11l-2-5q4-3 8 0l-2 5M16 45h28"/></svg>The Leisure Class</a><nav><a href="#ingredients">Ingredients</a><a href="#method">Method</a><button onclick="print()" aria-label="Print recipe"><svg viewBox="0 0 24 24"><path d="M6 8V3h12v5M6 17H2V8h20v9h-4M6 14h12v8H6zM18 11h1"/></svg><span>Print recipe</span></button></nav></header>
+<main><div class="book" role="navigation" aria-label="Recipes">
+<a href="./">← Collections</a><a href="?browse=ingredients">Ingredient index</a><a href="?browse=all">All recipes</a><a href="?browse=rules">Rules</a><a href="?browse=endorsements">Endorsements</a><a href="?browse=perfumes">Perfumes</a>
+</div><section class="hero"><div><div class="tag">{{category}}</div><h1>{{heading}}</h1>{{credit}}<p>{{intro}}</p><blockquote>“{{comment}}”</blockquote>
+<div class="meta"><span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>{{duration}}</span><span><svg viewBox="0 0 24 24"><path d="M3 2v6q4 4 8 0V2M7 2v20M20 22V2q-5 3-5 12h5"/></svg>{{serves}}</span></div>
+{{preparations}}<div class="actions"><button class="primary" id="cook"><svg viewBox="0 0 24 24"><path d="M6 15a5 5 0 0 1 1-10 6 6 0 0 1 10 0 5 5 0 0 1 1 10v6H6zM6 17h12"/></svg>Start cooking</button><button onclick="location.hash='ingredients'">Ingredients</button>{{scheduleLink}}</div></div><div class="photo"><img id="dish" src="{{image}}" alt="{{alt}}">
+{{favourite}}
+{{approval}}</div></section>
+<div class="content"><section id="ingredients"><h2>Ingredients</h2><details open><summary>Equipment</summary><p>{{equipment}}</p></details><div id="list">{{list}}</div><button id="reset" style="margin-top:25px">Clear ticks</button>{{extra}}</section>
+<section id="method"><h2>Method</h2><p style="margin:16px 0">{{note}}</p><div id="steps">{{steps}}</div>{{pair}}</section></div></main>
+<footer>The Leisure Class<a href="#">Back to top</a></footer>
+<dialog id="guide" aria-label="Cooking steps"><div class="top"><span class="time" id="count"></span><button id="close" aria-label="Close cooking view">×</button></div><progress id="bar"></progress><div id="current" aria-live="polite"></div><div class="actions"><button id="prev">Previous</button><button id="next" class="primary">Next step</button></div></dialog></div>
