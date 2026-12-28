@@ -28,7 +28,7 @@
     linear-gradient(#000,#000) right center/calc(50% - 13px) 1px no-repeat;
   --tick:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill-rule='evenodd' d='M0 0h20v20H0zM8.4 14.7 4.1 10.4l1.4-1.4 2.9 2.9 6.2-6.4 1.4 1.4z'/%3E%3C/svg%3E");
 }
-html:has(#reader){scroll-padding-top:84px}
+html:has(#reader){scroll-padding-top:77px}
 #reader main{width:100%;max-width:none}
 
 /* anything standing on a burgundy field focuses in cream */
@@ -47,7 +47,7 @@ html:has(#reader){scroll-padding-top:84px}
   box-shadow:inset 0 -1px var(--gilt-bright);       /* one gilt hairline under the bar */
 }
 #reader .brand{
-  gap:var(--s2);
+  gap:var(--s2);min-height:var(--row);
   font:500 25px/1 var(--display);letter-spacing:-.012em;color:var(--on-field);white-space:nowrap;
 }
 #reader .brand svg{width:36px;height:29px;stroke-width:1.5;flex-shrink:0}
@@ -111,10 +111,11 @@ html:has(#reader){scroll-padding-top:84px}
    axis, the standfirst and the author's epigraph. */
 #reader .hero{
   --edge:max(5.5cqi,calc(50cqi - 665px));
-  --frame:18px;                                /* the cover frame's distance from the panel edge */
-  --pin:var(--s5);                             /* the panel's own margin, inside the frame */
+  --frame:14px;                                /* the cover frame's distance from the panel edge */
+  --pin:44px;                                  /* the panel's own margin, inside the frame */
+  --plate:min(50cqi,780px);                    /* the photograph never outgrows its own pixels */
   container-type:inline-size;
-  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  display:grid;grid-template-columns:minmax(0,1fr) var(--plate);
   grid-template-rows:auto 1fr auto auto 1fr auto auto auto auto auto;
 }
 #reader .hero:before{content:"";grid-column:1;grid-row:1/9;background:var(--field)}
@@ -126,27 +127,28 @@ html:has(#reader){scroll-padding-top:84px}
 #reader :where(.hero>div:first-child)>*{grid-column:1;min-width:0;margin-inline:var(--pin);justify-self:center;text-align:center}
 
 #reader .tag{
-  grid-row:1;display:block;margin-top:calc(var(--frame) + var(--s4));margin-bottom:0;
-  font:500 12px/1.5 var(--ui);letter-spacing:.11em;text-transform:uppercase;color:var(--on-field-soft);
+  grid-row:1;display:block;margin-top:calc(var(--frame) + var(--s3));margin-bottom:0;
+  font:500 14px/1.4 var(--ui);letter-spacing:.09em;text-transform:uppercase;color:var(--on-field-soft);
 }
-#reader .tag:after{content:"";display:block;width:34px;height:1px;margin:var(--s2) auto 0;background:var(--gilt-bright)}
+#reader .tag:after{content:"";display:block;width:34px;height:1px;margin:var(--s1) auto 0;background:var(--gilt-bright)}
 #reader h1{
   grid-row:3;
-  font-size:74px;font-size:clamp(44px,calc((50cqi - 2*var(--pin))/5.9),136px);
+  /* sized by the panel's width, and held by the window's height so the spread stays one screen */
+  font-size:64px;font-size:clamp(40px,min(calc((100cqi - var(--plate) - 2*var(--pin))/8.5),8svh),84px);
   font-weight:400;line-height:.96;letter-spacing:-.02em;color:var(--on-field);
-  margin-top:var(--s4);margin-bottom:var(--s3);
+  margin-top:var(--s2);margin-bottom:var(--s2);
   overflow-wrap:break-word;text-wrap:balance;
 }
 #reader h1 i{font-size:1em;line-height:1.06;letter-spacing:-.015em;padding-bottom:.08em}
 #reader .hero .credit{
-  grid-row:4;display:inline;margin-bottom:var(--s3);
+  grid-row:4;display:inline;margin-bottom:var(--s2);
   font:italic 400 17px/1.45 var(--text);color:var(--on-field-soft);
   text-decoration:underline;text-decoration-color:var(--on-field-line);text-decoration-thickness:1px;text-underline-offset:4px;
   transition:color .2s var(--ease),text-decoration-color .2s var(--ease);
 }
 #reader .hero .credit:hover{color:var(--on-field);text-decoration-color:currentColor}
 #reader .meta{
-  grid-row:6;min-width:min(100% - 2*var(--pin),20rem);margin-top:var(--s3);padding-top:var(--s3);
+  grid-row:6;min-width:min(100% - 2*var(--pin),20rem);margin-top:var(--s2);padding-top:var(--s2);
   justify-content:center;gap:var(--s1) var(--s3);flex-wrap:wrap;
   border-top:1px solid var(--gilt-bright);
   font:400 15px/1.4 var(--ui);font-variant-numeric:lining-nums tabular-nums;color:var(--on-field);
@@ -155,11 +157,11 @@ html:has(#reader){scroll-padding-top:84px}
 #reader .meta span+span{padding-left:var(--s3);border-left:1px solid var(--gilt-bright)}
 #reader .meta svg{width:18px;height:18px;stroke-width:1.3;color:var(--gilt-bright);flex:none}
 #reader .hero .actions{
-  grid-row:8;margin-top:var(--s3);margin-bottom:calc(var(--frame) + var(--s4));
+  grid-row:8;margin-top:var(--s3);margin-bottom:calc(var(--frame) + var(--s3));
   justify-content:center;flex-wrap:wrap;gap:var(--s2);
 }
 #reader .hero .actions button{
-  min-height:52px;padding:0 var(--s4);font-size:16px;
+  min-height:46px;padding:0 var(--s3);font-size:16px;
   border-color:var(--on-field);color:var(--on-field);
 }
 #reader .hero .actions button:not(.primary):hover{background:var(--on-field);color:var(--red)}
@@ -177,9 +179,9 @@ html:has(#reader){scroll-padding-top:84px}
 #reader .hero>div:first-child>:is(p,blockquote){grid-column:1/-1;margin-inline:var(--edge)}
 #reader .hero>div:first-child>p{text-align:left}
 #reader .hero p{
-  grid-row:9;display:flow-root;width:calc(100% - 2*var(--edge));max-width:22em;
-  margin-top:var(--s6);margin-bottom:0;
-  font:400 clamp(20px,1.85vw,26px)/1.5 var(--text);color:var(--ink);text-align:left;text-wrap:pretty;
+  grid-row:9;display:flow-root;width:calc(100% - 2*var(--edge));max-width:25em;
+  margin-top:var(--s4);margin-bottom:0;
+  font:400 clamp(19px,1.45vw,21px)/1.5 var(--text);color:var(--ink);text-align:left;text-wrap:pretty;
 }
 #reader .hero p::first-letter{
   float:left;margin:.07em .09em 0 -.02em;
@@ -187,22 +189,22 @@ html:has(#reader){scroll-padding-top:84px}
 }
 /* the author's remark: an engraved epigraph, a gilt lozenge on its rule above and below */
 #reader .hero blockquote{
-  grid-row:10;max-width:21em;margin-top:var(--s5);margin-bottom:var(--s6);padding:0;
-  font:italic 400 clamp(28px,3.4vw,50px)/1.18 var(--display);letter-spacing:-.012em;color:var(--red);
+  grid-row:10;max-width:22em;margin-top:var(--s4);margin-bottom:var(--s5);padding:0;
+  font:italic 400 clamp(24px,2.5vw,36px)/1.18 var(--display);letter-spacing:-.012em;color:var(--red);
   text-align:center;text-wrap:balance;
 }
 #reader .hero blockquote:before,
 #reader .hero blockquote:after{
-  content:"";display:block;width:144px;max-width:100%;height:9px;margin:0 auto var(--s4);
+  content:"";display:block;width:144px;max-width:100%;height:9px;margin:0 auto var(--s3);
   background:var(--gilt);-webkit-mask:var(--orn);mask:var(--orn);
 }
-#reader .hero blockquote:after{margin:var(--s4) auto 0}
+#reader .hero blockquote:after{margin:var(--s3) auto 0}
 
 /* the photograph is the room */
 #reader .photo{
   grid-column:2;grid-row:1/9;position:relative;min-width:0;overflow:hidden;
-  min-height:clamp(540px,calc(100vh - var(--bar) - var(--row)),940px);
-  min-height:clamp(540px,calc(100svh - var(--bar) - var(--row)),940px);
+  min-height:clamp(400px,56vh,560px);          /* the spread is about six-tenths of the window */
+  min-height:clamp(400px,56svh,560px);
   background:var(--red-deep);
 }
 #reader .photo img{
@@ -216,14 +218,14 @@ html:has(#reader){scroll-padding-top:84px}
 #approval[hidden],#favourite[hidden]{display:none}
 #approval,#favourite{position:absolute;height:auto;stroke-width:1.2;letter-spacing:1.7px}
 #approval{
-  bottom:4%;right:4%;width:clamp(120px,23%,176px);transform:rotate(-12deg);
+  bottom:4%;right:4%;width:clamp(104px,20%,150px);transform:rotate(-12deg);
   color:var(--red);font:600 14px var(--text);
 }
 #approval [fill]:not(g){fill:var(--plaster)}
 #approval circle:nth-of-type(-n+2){stroke:var(--gilt)}        /* the rim, struck in brass */
 #approval g text:last-of-type{fill:var(--gilt)}
 #favourite{
-  top:4%;left:4%;width:clamp(108px,21%,160px);transform:rotate(-11deg);
+  top:4%;left:4%;width:clamp(96px,18%,136px);transform:rotate(-11deg);
   color:var(--gilt-bright);font:600 14px var(--text);
 }
 #favourite circle:first-of-type{fill:var(--red-deep);stroke:var(--gilt-bright)}
@@ -233,15 +235,15 @@ html:has(#reader){scroll-padding-top:84px}
 /* preparation picker: a three-bay segmented control, inverted because it stands on the field */
 #reader .preparations{
   grid-row:7;justify-self:stretch;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
-  margin-top:var(--s3);border:1px solid var(--gilt-bright);
+  margin-top:var(--s2);border:1px solid var(--gilt-bright);
 }
 #reader .preparations a{
-  display:block;padding:var(--s2) var(--s1) 14px;text-align:center;color:var(--on-field);
+  display:block;padding:var(--s1) var(--s1) 10px;text-align:center;color:var(--on-field);
   transition:background-color .2s var(--ease);
 }
 #reader .preparations a+a{border-left:1px solid var(--gilt-bright)}
-#reader .preparations b{display:block;font:400 22px/1.15 var(--display);letter-spacing:-.012em}
-#reader .preparations span{display:block;margin-top:5px;font:400 13px/1.35 var(--ui);color:var(--on-field-soft)}
+#reader .preparations b{display:block;font:400 21px/1.15 var(--display);letter-spacing:-.012em}
+#reader .preparations span{display:block;margin-top:3px;font:400 14px/1.3 var(--ui);color:var(--on-field-soft)}
 #reader .preparations a:hover{background:var(--veil);text-decoration:none}
 #reader .preparations a[aria-current]{background:var(--on-field);color:var(--red)}
 #reader .preparations a[aria-current] b{font-style:italic}
@@ -253,18 +255,33 @@ html:has(#reader){scroll-padding-top:84px}
   container-type:inline-size;
   display:grid;grid-template-columns:minmax(0,38.2fr) minmax(0,61.8fr);
   gap:var(--s5);align-items:start;
-  padding:var(--s5) var(--pad) var(--s7);
+  padding:var(--s4) var(--pad) var(--s6);
   background:linear-gradient(var(--red),var(--red)) top center/calc(100% - 2*var(--pad)) 3px no-repeat;
 }
-/* both titles share one size: the largest at which “Ingredients” fills the minor column */
+/* both titles share one size */
 #reader h2{
-  font-size:64px;font-size:min(calc((100cqi - var(--s5))*.382/5.2),118px);
-  line-height:.9;letter-spacing:-.022em;
+  font-size:60px;font-size:clamp(52px,calc((100cqi - var(--s5))*.382/7.4),64px);
+  line-height:.95;letter-spacing:-.02em;
 }
 
 /* ── 4 · Ingredients ─────────────────────────────────────────────────── */
 
-#ingredients details{margin-top:var(--s4)}
+/* Beside the method the list keeps its place under the bar. No box: if it is taller than the
+   window it scrolls within itself (thin bar, soft fade at the foot); if it fits, nothing shows.
+   The side padding only gives focus rings room inside the clip. */
+@media(min-width:1000px) and (min-height:640px){
+  #ingredients{
+    position:sticky;top:calc(var(--bar) + var(--s3));
+    max-height:calc(100vh - var(--bar) - var(--s3));max-height:calc(100svh - var(--bar) - var(--s3));
+    overflow-y:auto;
+    margin:-6px -14px 0 -6px;padding:6px 14px var(--s5) 6px;
+    scrollbar-width:thin;scrollbar-color:var(--line) transparent;
+    -webkit-mask:linear-gradient(#000 calc(100% - var(--s5)),transparent);mask:linear-gradient(#000 calc(100% - var(--s5)),transparent);
+  }
+}
+/* the wheel is not trapped in the list: at either end of it the page carries on scrolling */
+
+#ingredients details{margin-top:var(--s3)}
 #reader summary{
   display:flex;align-items:center;justify-content:space-between;gap:var(--s2);
   min-height:var(--row);padding:var(--s1) 0;list-style:none;
@@ -283,13 +300,13 @@ html:has(#reader){scroll-padding-top:84px}
 #list>p{margin:var(--s3) 0 0;font:italic 400 16px/1.55 var(--text);color:var(--ink-soft)}
 #list h3{
   display:flex;align-items:baseline;gap:var(--s2);
-  margin:var(--s5) 0 var(--s1);padding-bottom:var(--s2);
-  font-size:32px;line-height:1.08;letter-spacing:-.016em;color:var(--red);
+  margin:var(--s4) 0 var(--s1);padding-bottom:var(--s1);
+  font-size:28px;line-height:1.08;letter-spacing:-.016em;color:var(--red);
   border-bottom:3px solid var(--red);
 }
-#list h3:first-child,#ingredients details+#list>h3:first-of-type{margin-top:var(--s4)}
+#list h3:first-child,#ingredients details+#list>h3:first-of-type{margin-top:var(--s3)}
 #list h3 small{
-  font:500 13px/1 var(--ui);letter-spacing:.06em;color:var(--red);
+  font:500 14px/1 var(--ui);letter-spacing:.06em;color:var(--red);
   font-variant-numeric:lining-nums tabular-nums;
 }
 #list label{
@@ -302,14 +319,21 @@ html:has(#reader){scroll-padding-top:84px}
 #list input:checked+span{text-decoration:line-through;text-decoration-thickness:1px;text-decoration-color:var(--zinc);color:var(--zinc)}
 #list input:checked+span b{color:var(--zinc);font-weight:400}
 
+/* a finer pointer earns a tighter list; touch keeps its 44px rows */
+@media(min-width:1000px) and (hover:hover) and (pointer:fine){
+  #list label{min-height:37px;padding:7px 0 6px;font-size:17px}
+  #list label b{font-size:16.5px;line-height:1.45}
+  #reader #list input[type=checkbox]{width:20px;height:20px;margin-top:2px}
+}
+
 #reset{
-  margin-top:var(--s4);padding:0 var(--s3);min-height:var(--row);
+  margin-top:var(--s3);padding:0 var(--s3);min-height:var(--row);
   font:500 14px/1 var(--ui);
 }
 
 /* option pickers inside the list: the current option is a solid field */
-#reader .blends{margin-top:var(--s5)}
-#reader .blends h3{display:block;margin:0 0 var(--s1);font-size:32px}
+#reader .blends{margin-top:var(--s4)}
+#reader .blends h3{display:block;margin:0 0 var(--s1);font-size:28px}
 #reader .blends a{
   display:block;min-height:var(--row);padding:12px var(--s2) 13px;
   line-height:1.4;color:var(--ink);
@@ -317,7 +341,7 @@ html:has(#reader){scroll-padding-top:84px}
   transition:background-color .2s var(--ease);
 }
 #reader .blends a b{font-weight:600}
-#reader .blends a span{display:block;margin-top:2px;font:400 13.5px/1.5 var(--ui);font-variant-numeric:lining-nums tabular-nums;color:var(--ink-soft)}
+#reader .blends a span{display:block;margin-top:2px;font:400 14px/1.45 var(--ui);font-variant-numeric:lining-nums tabular-nums;color:var(--ink-soft)}
 #reader .blends a:hover{background:var(--shade);text-decoration:none}
 #reader .blends [aria-current]{background:var(--field);color:var(--on-field)}
 #reader .blends [aria-current] span{color:var(--on-field-soft)}
@@ -344,15 +368,15 @@ html:has(#reader){scroll-padding-top:84px}
 /* ── 5 · Method ──────────────────────────────────────────────────────── */
 
 #method>p{
-  margin:var(--s4) 0 0;max-width:var(--measure);
+  margin:var(--s3) 0 0;max-width:var(--measure);
   font:italic 400 19px/1.55 var(--text);color:var(--ink-soft);text-wrap:pretty;
 }
-#steps{margin-top:var(--s4)}
+#steps{margin-top:var(--s3)}
 
 #steps article{
   display:grid;grid-template-columns:var(--gutter) minmax(0,1fr);column-gap:var(--s3);
   align-items:baseline;
-  padding:var(--s4) 0 var(--s5);border-top:1px solid var(--line);
+  padding:var(--s3) 0 var(--s4);border-top:1px solid var(--line);
   scroll-margin-top:calc(var(--bar) + var(--s3));
   transition:box-shadow .25s var(--ease);
 }
@@ -364,7 +388,7 @@ html:has(#reader){scroll-padding-top:84px}
   font:400 14px/1.45 var(--ui);letter-spacing:.01em;text-transform:none;
   font-variant-numeric:lining-nums tabular-nums;color:var(--zinc);
 }
-#steps article h3{margin:0 0 var(--s2);font-size:clamp(30px,2.7vw,38px);line-height:1.08;letter-spacing:-.018em;color:var(--ink)}
+#steps article h3{margin:0 0 var(--s2);font-size:clamp(27px,2.2vw,32px);line-height:1.08;letter-spacing:-.018em;color:var(--ink)}
 #steps article :is(p,ul),
 #current :is(p,ul){max-width:var(--measure);margin:0}
 #steps ul,#current ul{padding-left:1.05em;list-style:square}
@@ -381,8 +405,8 @@ html:has(#reader){scroll-padding-top:84px}
 
 /* phase headings open a new bay: a burgundy band across the column */
 #steps h4{
-  margin:var(--s5) 0 0;padding:var(--s3) var(--s3) calc(var(--s3) + 2px);
-  font:italic 400 clamp(30px,3.1vw,46px)/1.05 var(--display);letter-spacing:-.015em;
+  margin:var(--s4) 0 0;padding:var(--s3) var(--s3) calc(var(--s3) + 2px);
+  font:italic 400 clamp(28px,2.6vw,38px)/1.05 var(--display);letter-spacing:-.015em;
   background:var(--field);color:var(--on-field);
   outline:1px solid var(--gilt-bright);outline-offset:-7px;      /* a plaque: one gilt line set in */
   break-after:avoid;
@@ -414,37 +438,37 @@ html:has(#reader){scroll-padding-top:84px}
   text-decoration:underline;text-decoration-color:var(--line);text-decoration-thickness:1px;text-underline-offset:4px;
 }
 #reader .stage-tools a:hover{text-decoration-color:currentColor}
-#reader .stage-tools button{min-height:40px;padding:0 var(--s2);font:500 13px/1 var(--ui)}
+#reader .stage-tools button{min-height:var(--row);padding:0 var(--s2);font:500 14px/1 var(--ui)}
 
 /* the two-day timetable */
 #timetable{margin:0}
 #timetable label{
   display:flex;align-items:center;justify-content:space-between;gap:var(--s3);
   min-height:var(--row);padding:0 0 var(--s2);border:0;
-  font:400 clamp(28px,2.7vw,38px)/1.1 var(--display);letter-spacing:-.018em;color:var(--red);
+  font:400 clamp(26px,2.2vw,32px)/1.1 var(--display);letter-spacing:-.018em;color:var(--red);
 }
 #timetable select{
-  min-height:48px;padding:0 var(--s2);
+  min-height:44px;padding:0 var(--s2);
   font:500 17px/1 var(--ui);font-variant-numeric:lining-nums tabular-nums;color:var(--red);
   background:var(--plaster);border:1.5px solid var(--red);border-radius:0;cursor:pointer;
 }
-#timetable p{margin:0 0 var(--s3);max-width:var(--measure);font:italic 400 17px/1.55 var(--text);color:var(--ink-soft)}
+#timetable p{margin:0 0 var(--s2);max-width:var(--measure);font:italic 400 17px/1.55 var(--text);color:var(--ink-soft)}
 #timetable button{
   display:grid;grid-template-columns:var(--gutter) minmax(0,1fr);column-gap:var(--s3);align-items:baseline;
-  width:100%;min-height:58px;padding:var(--s2) var(--s2);
+  width:100%;min-height:48px;padding:var(--s1) var(--s2);
   border:0;border-top:1px solid var(--line);border-radius:0;
   text-align:left;color:var(--ink);
   transition:background-color .15s var(--ease),color .15s var(--ease);
 }
 #timetable button:first-of-type{border-top:3px solid var(--red)}
 #timetable button span{font:400 14px/1.45 var(--ui);letter-spacing:.01em;font-variant-numeric:lining-nums tabular-nums;color:var(--zinc)}
-#timetable button b{font:400 25px/1.15 var(--display);letter-spacing:-.014em}
+#timetable button b{font:400 22px/1.15 var(--display);letter-spacing:-.014em}
 #reader #timetable button:hover{background:var(--field);color:var(--on-field)}
 #reader #timetable button:hover span{color:var(--on-field-soft)}
 
 #reader .pairing{
-  display:inline-block;margin:var(--s5) 0 0;
-  font:italic 400 clamp(26px,2.7vw,38px)/1.15 var(--display);letter-spacing:-.014em;color:var(--red);
+  display:inline-block;margin:var(--s3) 0 0;padding:var(--s1) 0;
+  font:italic 400 clamp(24px,2.2vw,32px)/1.15 var(--display);letter-spacing:-.014em;color:var(--red);
   text-decoration:underline;text-decoration-color:var(--line);text-decoration-thickness:1px;text-underline-offset:8px;
   transition:text-decoration-color .2s var(--ease);
 }
@@ -455,10 +479,10 @@ html:has(#reader){scroll-padding-top:84px}
 #reader>footer{
   position:relative;
   width:100%;max-width:none;
-  flex-direction:column;justify-content:center;gap:var(--s4);
-  padding:var(--s6) var(--pad) var(--s5);
+  flex-direction:column;justify-content:center;gap:var(--s2);
+  padding:var(--s5) var(--pad) var(--s4);
   background:var(--field);
-  font:italic 400 clamp(44px,9vw,150px)/.95 var(--display);letter-spacing:-.02em;color:var(--on-field);text-align:center;
+  font:italic 400 clamp(40px,6.4vw,104px)/.95 var(--display);letter-spacing:-.02em;color:var(--on-field);text-align:center;
 }
 #reader>footer:after{                          /* the cover frame again, to close the book */
   content:"";position:absolute;inset:18px;pointer-events:none;
@@ -555,13 +579,12 @@ html:has(#reader){scroll-padding-top:84px}
 
 @media(max-width:1100px){
   #reader{--gutter:7rem}
-  #reader .hero{--pin:44px}
+  #reader .hero{--pin:36px}
   #reader .content{gap:var(--s4)}
-  #reader h2{font-size:min(calc((100cqi - var(--s4))*.382/5.2),118px)}
 }
 
 /* where the particulars cannot be sure of one line, they stand one above the other (no divider) */
-@media(min-width:901px) and (max-width:1250px),(max-width:640px){
+@media(min-width:901px) and (max-width:1250px){
   #reader .meta{flex-direction:column;gap:var(--s1)}
   #reader .meta span+span{padding-left:0;border-left:0}
 }
@@ -569,31 +592,39 @@ html:has(#reader){scroll-padding-top:84px}
 /* one column: photograph, then the title field, then the standfirst */
 @media(max-width:900px){
   #reader .hero{
-    --frame:12px;--pin:max(var(--edge),36px);
+    --frame:10px;--pin:max(var(--edge),30px);
     grid-template-columns:minmax(0,1fr);grid-template-rows:none;
   }
   #reader .hero:before,#reader .hero:after{grid-row:2/8}
-  #reader .photo{grid-column:1;grid-row:1;min-height:0;aspect-ratio:4/3}
-  #reader .tag{grid-row:2}
-  #reader h1{grid-row:3;font-size:clamp(44px,calc((100cqi - 2*var(--pin))/5.9),100px)}
-  #reader .hero .credit{grid-row:4}
-  #reader .meta{grid-row:5;margin-top:var(--s2)}
+  #reader .photo{grid-column:1;grid-row:1;min-height:0;aspect-ratio:1;max-height:42vh;max-height:42svh;width:100%}
+  #reader .tag{grid-row:2;margin-top:calc(var(--frame) + var(--s2))}
+  #reader h1{grid-row:3;font-size:clamp(38px,calc((100cqi - 2*var(--pin))/7.2),72px);margin-block:var(--s1)}
+  #reader .hero .credit{grid-row:4;margin-bottom:var(--s1)}
+  #reader .meta{grid-row:5;margin-top:var(--s1);padding-top:var(--s1)}
   #reader .preparations{grid-row:6}
-  #reader .hero .actions{grid-row:7}
-  #reader .hero p{grid-row:8;margin-top:var(--s5)}
-  #reader .hero blockquote{grid-row:9;margin-top:var(--s4);margin-bottom:var(--s5)}
+  #reader .hero .actions{grid-row:7;margin-top:var(--s2);margin-bottom:calc(var(--frame) + var(--s3))}
+  #reader .hero p{grid-row:8;margin-top:var(--s3)}
+  #reader .hero blockquote{grid-row:9;margin-top:var(--s4);margin-bottom:var(--s4)}
 
-  #reader .content{display:block;padding:var(--s5) var(--pad) var(--s6)}
-  #reader h2{font-size:clamp(56px,17.5cqi,118px)}
-  #method{margin-top:var(--s6);padding-top:var(--s5);border-top:3px solid var(--red)}
+  #reader .content{display:block;padding:var(--s4) var(--pad) var(--s5)}
+  #reader h2{font-size:clamp(48px,13cqi,64px)}
+  #method{margin-top:var(--s5);padding-top:var(--s4);border-top:3px solid var(--red)}
   .supper #list label>span{grid-template-columns:7em minmax(0,1fr)}
 }
 
 @media(max-width:640px){
   #reader{--bar:48px}
-  #reader .brand{font-size:22px;gap:var(--s1)}
-  #reader .brand svg{width:31px;height:25px}
-  #reader header nav a,#reader header nav span{display:none}
+  /* the pinned bar carries the essentials: home (the cloche; its words stay for readers of
+     the markup, clipped from view), Ingredients, Method, print. The strip below scrolls away. */
+  #reader>header{gap:var(--s1)}
+  #reader .brand{
+    width:var(--row);height:var(--row);margin-left:-6px;padding-left:6px;
+    justify-content:flex-start;gap:var(--s2);overflow:hidden;font-size:22px;
+  }
+  #reader .brand svg{width:32px;height:26px}
+  #reader header nav{gap:0}
+  #reader header nav a{padding:0 11px;font-size:15px}
+  #reader header nav span{display:none}
   #reader header nav button{width:var(--row);padding:0;margin-right:-12px}
 
   /* the strip becomes one line you can swipe */
@@ -602,17 +633,18 @@ html:has(#reader){scroll-padding-top:84px}
     overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;
   }
   #reader .book::-webkit-scrollbar{display:none}
-  #reader .book a{font-size:13.5px;flex:none}
+  #reader .book a{flex:none}
 
-  #reader .photo{aspect-ratio:1}
-  #reader h1{margin-top:var(--s2)}
+  /* the particulars share a line when they can, and stack centred when they cannot */
+  #reader .meta{gap:2px var(--s3)}
+  #reader .meta span+span{padding-left:0;border-left:0}
   #reader .hero .actions button{flex:1 1 auto;padding:0 var(--s3)}
-  #reader .schedule-link{flex:1 0 100%;margin:var(--s1) 0 0}
+  #reader .schedule-link{flex:1 0 100%;margin:-2px 0 -10px;padding:10px 0}
   #approval,#favourite{width:27%}
   #favourite{top:5%;left:5%}
 
   .supper #list label>span{grid-template-columns:5.4em minmax(0,1fr)}
-  #list h3,#reader .blends h3{font-size:29px}
+  #list h3,#reader .blends h3{font-size:27px}
   #reset{width:100%}
 
   /* steps: the time sits on the heading instead of beside it */
@@ -624,8 +656,7 @@ html:has(#reader){scroll-padding-top:84px}
   #reader #timetable button:hover span{color:var(--zinc)}
   #timetable button b{font-size:22px}
   #reader .preparations b{font-size:18px}
-  #reader .preparations span{font-size:12.5px}
-  #reader>footer{padding-top:var(--s5);padding-bottom:var(--s4);gap:var(--s3)}
+  #reader>footer{padding-top:var(--s5);padding-bottom:var(--s4)}
   #reader>footer:after{inset:12px}
 
   #guide{--gtop:62px}
@@ -637,7 +668,6 @@ html:has(#reader){scroll-padding-top:84px}
 }
 
 @media(max-width:400px){
-  #reader .brand{font-size:21px}
   #reader .preparations a{padding-inline:3px}
   #reader .preparations b{font-size:16.5px}
   .supper #list label>span{grid-template-columns:4.9em minmax(0,1fr)}
@@ -678,7 +708,7 @@ html:has(#reader){scroll-padding-top:84px}
 
   #reader .content{display:block;padding:10pt 0 0;border-top:.75pt solid #000}
   #reader h2{font-size:20pt;color:#000;break-after:avoid}
-  #ingredients{position:static;max-height:none;overflow:visible;padding:0;margin:0}
+  #ingredients{position:static;max-height:none;overflow:visible;padding:0;margin:0;-webkit-mask:none;mask:none}
   #ingredients details{margin-top:8pt;border-color:#000}
   #reader summary{display:block;min-height:0;padding:5pt 0 2pt;font-size:11pt;color:#000}
   #ingredients details p,#reader .bread-notes>:not(summary){font-size:10pt;color:#000;margin-bottom:6pt}
